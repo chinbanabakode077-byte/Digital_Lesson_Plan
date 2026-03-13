@@ -2,7 +2,8 @@
 const BASE_URL = 'http://localhost:5000/api';
 
 /**
- * Generic request handler with auth token support
+ * Generic request handler with auth token support.
+ * Guards against HTML error pages being parsed as JSON.
  */
 const request = async (endpoint, options = {}) => {
   const token = localStorage.getItem('token');
@@ -17,6 +18,15 @@ const request = async (endpoint, options = {}) => {
   };
 
   const response = await fetch(`${BASE_URL}${endpoint}`, config);
+
+  // If the server returns an HTML page (e.g. 404 nginx page), don't JSON.parse it
+  const contentType = response.headers.get('content-type') ?? '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      `Server error ${response.status}: ${response.statusText || 'Unexpected non-JSON response'}`
+    );
+  }
+
   const data = await response.json();
 
   if (!data.success) {
@@ -57,12 +67,21 @@ export const lessonPlanAPI = {
     request('/lesson-plans', { method: 'POST', body: JSON.stringify(data) }),
   update: (id, data) =>
     request(`/lesson-plans/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+
+  // Teacher: fetch only their own plans
   getOwn: () => request('/lesson-plans/my'),
-  getAll: () => request('/lesson-plans'),
+
+  // HOD / Principal: no root GET /lesson-plans exists in the backend —
+  // use the search endpoint with no filters to retrieve all plans
+  getAll: () => request('/lesson-plans/search'),
+
   getById: (id) => request(`/lesson-plans/${id}`),
-  search: (params) => request(`/lesson-plans/search?${new URLSearchParams(params)}`),
-  submit: (id) => request(`/lesson-plans/${id}/submit`, { method: 'PATCH' }),
-  approve: (id) => request(`/lesson-plans/${id}/approve`, { method: 'PATCH' }),
+  search: (params) =>
+    request(`/lesson-plans/search?${new URLSearchParams(params)}`),
+  submit: (id) =>
+    request(`/lesson-plans/${id}/submit`, { method: 'PATCH' }),
+  approve: (id) =>
+    request(`/lesson-plans/${id}/approve`, { method: 'PATCH' }),
   reject: (id, reason) =>
     request(`/lesson-plans/${id}/reject`, {
       method: 'PATCH',

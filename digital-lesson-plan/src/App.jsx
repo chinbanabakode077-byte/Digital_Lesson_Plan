@@ -1,33 +1,58 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
+
 import LoginPage from './pages/LoginPage';
-import Dashboard from './pages/Dashboard';
+import DashboardLayout from './layouts/DashboardLayout';
+import OverviewPage from './pages/dashboard/OverviewPage';
+import PlansPage from './pages/dashboard/PlansPage';
+import PlanDetailPage from './pages/dashboard/PlanDetailPage';
+import CreateEditPlanPage from './pages/dashboard/CreateEditPlanPage';
+import { ReviewQueuePage, ReviewPlanPage } from './pages/dashboard/ReviewPages';
+import UsersPage from './pages/dashboard/UsersPage';
+import SearchPage from './pages/dashboard/SearchPage';
 
-const App = () => {
-  return (
-    <BrowserRouter>
-      <AuthProvider>
-        <Routes>
-          {/* Public */}
-          <Route path="/login" element={<LoginPage />} />
+import './layouts/DashboardLayout.css';
 
-          {/* Protected */}
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
+const App = () => (
+  <BrowserRouter>
+    <AuthProvider>
+      <Routes>
+        {/* Public */}
+        <Route path="/login" element={<LoginPage />} />
 
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
-      </AuthProvider>
-    </BrowserRouter>
-  );
-};
+        {/* Protected dashboard shell */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        >
+          {/* Shared */}
+          <Route index                   element={<OverviewPage />} />
+          <Route path="plans"            element={<PlansPage />} />
+          <Route path="plans/:id"        element={<PlanDetailPage />} />
+          <Route path="search"           element={<SearchPage />} />
+
+          {/* Teacher only */}
+          <Route path="create"           element={<ProtectedRoute roles={['Teacher']}><CreateEditPlanPage /></ProtectedRoute>} />
+          <Route path="plans/:id/edit"   element={<ProtectedRoute roles={['Teacher']}><CreateEditPlanPage /></ProtectedRoute>} />
+
+          {/* HOD only */}
+          <Route path="review"           element={<ProtectedRoute roles={['HOD']}><ReviewQueuePage /></ProtectedRoute>} />
+          <Route path="review/:id"       element={<ProtectedRoute roles={['HOD']}><ReviewPlanPage /></ProtectedRoute>} />
+
+          {/* HOD + Principal */}
+          <Route path="users"            element={<ProtectedRoute roles={['HOD', 'Principal']}><UsersPage /></ProtectedRoute>} />
+        </Route>
+
+        {/* Fallback */}
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </AuthProvider>
+  </BrowserRouter>
+);
 
 export default App;
