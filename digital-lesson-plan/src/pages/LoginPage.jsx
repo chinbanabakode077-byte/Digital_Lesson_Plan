@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { authAPI } from '../services/api';
 import './LoginPage.css';
@@ -188,6 +188,9 @@ const LoginPage = () => {
 
             <p className="login-note">
               Access is provisioned by your institution administrator. Contact your HOD or Principal if you need an account.
+            </p>
+            <p className="login-note" style={{ borderTop: 'none', paddingTop: 8 }}>
+              <Link to="/" className="login-back">← Back to home</Link>
             </p>
           </div>
         </main>

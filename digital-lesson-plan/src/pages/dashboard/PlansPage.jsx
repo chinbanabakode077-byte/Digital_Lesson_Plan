@@ -124,11 +124,12 @@ const PlansPage = () => {
                                 Edit
                               </button>
                               <button
-                                className="btn btn--primary btn--sm"
+                                className={`btn btn--primary btn--sm ${actionId === p._id ? 'btn--loading' : ''}`}
                                 disabled={actionId === p._id}
                                 onClick={() => handleSubmit(p._id)}
                               >
-                                {actionId === p._id ? '…' : 'Submit'}
+                                {actionId === p._id && <span className="btn-spinner" aria-hidden />}
+                                {actionId === p._id ? 'Submitting…' : 'Submit'}
                               </button>
                             </>
                           )}

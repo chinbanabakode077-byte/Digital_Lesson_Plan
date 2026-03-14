@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useAuth } from '../../context/AuthContext';
 import { userAPI } from '../../services/api';
 
@@ -154,8 +155,8 @@ const UsersPage = () => {
         </div>
       )}
 
-      {/* Create user modal */}
-      {showModal && (
+      {/* Create user modal — portaled to body so backdrop always covers viewport */}
+      {showModal && createPortal(
         <div className="modal-backdrop" onClick={() => setShowModal(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
@@ -193,7 +194,8 @@ const UsersPage = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

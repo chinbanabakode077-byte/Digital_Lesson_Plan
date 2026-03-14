@@ -284,10 +284,11 @@ const CreateEditPlanPage = () => {
 
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 24 }}>
             <button type="button" className="btn btn--ghost"
-              onClick={() => navigate('/dashboard/plans')}>
+              onClick={() => navigate('/dashboard/plans')} disabled={saving}>
               Cancel
             </button>
-            <button type="submit" className="btn btn--primary" disabled={saving}>
+            <button type="submit" className={`btn btn--primary ${saving ? 'btn--loading' : ''}`} disabled={saving}>
+              {saving && <span className="btn-spinner" aria-hidden />}
               {saving ? 'Saving…' : isEdit ? 'Update Plan' : 'Create Plan'}
             </button>
           </div>

@@ -406,6 +406,14 @@
   padding-top: 20px;
 }
 
+.login-back {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.login-back:hover { color: var(--primary-dark); }
+
 /* ─── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 700px) {
   .login-wrapper { flex-direction: column; max-width: 420px; }

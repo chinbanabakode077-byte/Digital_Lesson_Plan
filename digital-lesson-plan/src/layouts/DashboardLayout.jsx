@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, useNavigate, Outlet } from 'react-router-dom';
+import { NavLink, useNavigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './DashboardLayout.css';
 
@@ -57,6 +57,7 @@ const ROLE_BADGE_COLOR = {
 const DashboardLayout = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const navItems = NAV_BY_ROLE[user?.role] ?? [];
@@ -145,7 +146,9 @@ const DashboardLayout = () => {
 
         {/* Page content */}
         <main className="dl-content">
-          <Outlet />
+          <div key={location.pathname} className="dl-content-inner">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

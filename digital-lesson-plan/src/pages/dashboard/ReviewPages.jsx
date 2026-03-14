@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useParams, useNavigate } from 'react-router-dom';
 import { lessonPlanAPI } from '../../services/api';
 
@@ -141,16 +142,17 @@ export const ReviewPlanPage = () => {
               <button className="btn btn--danger" disabled={acting} onClick={() => setShowReject(true)}>
                 ✕ Reject
               </button>
-              <button className="btn btn--success" disabled={acting} onClick={handleApprove}>
-                {acting ? 'Processing…' : '✓ Approve'}
+              <button className={`btn btn--success ${acting ? 'btn--loading' : ''}`} disabled={acting} onClick={handleApprove}>
+                {acting && <span className="btn-spinner" aria-hidden />}
+                {acting ? 'Approving…' : '✓ Approve'}
               </button>
             </div>
           )}
         </div>
       )}
 
-      {/* Reject Modal */}
-      {showReject && (
+      {/* Reject Modal — portaled to body so backdrop fully covers viewport */}
+      {showReject && createPortal(
         <div className="modal-backdrop" onClick={() => setShowReject(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
@@ -169,13 +171,15 @@ export const ReviewPlanPage = () => {
               </div>
             </div>
             <div className="modal-footer">
-              <button className="btn btn--ghost" onClick={() => setShowReject(false)}>Cancel</button>
-              <button className="btn btn--danger" disabled={!reason.trim() || acting} onClick={handleReject}>
+              <button className="btn btn--ghost" onClick={() => setShowReject(false)} disabled={acting}>Cancel</button>
+              <button className={`btn btn--danger ${acting ? 'btn--loading' : ''}`} disabled={!reason.trim() || acting} onClick={handleReject}>
+                {acting && <span className="btn-spinner" aria-hidden />}
                 {acting ? 'Rejecting…' : 'Confirm Reject'}
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

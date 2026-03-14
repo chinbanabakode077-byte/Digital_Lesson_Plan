@@ -182,11 +182,17 @@ const PlanDetailPage = () => {
     }
 
     /* ── Class Activity Schedule table ── */
+    .activity-schedule-block {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
     .activity-table {
       border-collapse: collapse;
       width: 100%;
       margin: 10px 0 14px;
       font-size: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     .activity-table th, .activity-table td {
       border: 1px solid #000;
@@ -214,6 +220,10 @@ const PlanDetailPage = () => {
     @media print {
       body { padding: 16px 20px; }
       @page { size: A4; margin: 12mm 14mm; }
+      .activity-schedule-block, .activity-schedule-block table {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
     }
   </style>
 </head>
@@ -277,7 +287,8 @@ const PlanDetailPage = () => {
   <div class="content-text">${p.realTimeExample}</div>
   ${dottedLines(4)}
 
-  <!-- Class Activity Schedule -->
+  <!-- Class Activity Schedule (keep on one page when printing) -->
+  <div class="activity-schedule-block">
   <div class="section-title" style="margin-top: 16px;">Class Activity Schedule</div>
   <table class="activity-table">
     <thead>
@@ -299,6 +310,7 @@ const PlanDetailPage = () => {
       })()}
     </tbody>
   </table>
+  </div>
 
   <div class="section-title">* Homework and assignments</div>
   <div class="content-text">${(p.homeworkAssignments || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
