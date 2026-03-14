@@ -181,6 +181,22 @@ const PlanDetailPage = () => {
       margin-top: 10px;
     }
 
+    /* ── Class Activity Schedule table ── */
+    .activity-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 10px 0 14px;
+      font-size: 12px;
+    }
+    .activity-table th, .activity-table td {
+      border: 1px solid #000;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .activity-table th { font-weight: bold; background: #f5f5f5; }
+    .activity-cell { white-space: pre-line; line-height: 1.4; }
+
     /* ── Footer signature ── */
     .footer {
       display: flex;
@@ -261,6 +277,37 @@ const PlanDetailPage = () => {
   <div class="content-text">${p.realTimeExample}</div>
   ${dottedLines(4)}
 
+  <!-- Class Activity Schedule -->
+  <div class="section-title" style="margin-top: 16px;">Class Activity Schedule</div>
+  <table class="activity-table">
+    <thead>
+      <tr><th>Time</th><th>Topic/Sub Topic / Teaching Points</th><th>Teacher Activity</th><th>Students Activity</th><th>Tools used for Teaching-learning</th></tr>
+    </thead>
+    <tbody>
+      ${(() => {
+        const phases = ['Prerequisite & Introduction', 'Development of Topic', 'Consolidation (summarization)'];
+        const rows = (p.classActivitySchedule || []).slice(0, 3);
+        while (rows.length < 3) rows.push({});
+        const esc = (s) => (s == null ? '' : String(s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        return rows.map((row, i) => `<tr>
+          <td class="activity-cell">${esc(row.time)}</td>
+          <td class="activity-cell"><strong>${i === 0 ? '*' : ''} ${esc(phases[i])}</strong><br/>${esc(row.topicTeachingPoints)}</td>
+          <td class="activity-cell">${esc(row.teacherActivity)}</td>
+          <td class="activity-cell">${esc(row.studentsActivity)}</td>
+          <td class="activity-cell">${esc(row.tools)}</td>
+        </tr>`).join('');
+      })()}
+    </tbody>
+  </table>
+
+  <div class="section-title">* Homework and assignments</div>
+  <div class="content-text">${(p.homeworkAssignments || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+  ${dottedLines(2)}
+
+  <div class="section-title">* Session / Class Outcome (write after completion of class)</div>
+  <div class="content-text">${(p.sessionClassOutcome || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+  ${dottedLines(2)}
+
   <!-- Footer signatures -->
   <div class="footer">
     <div>
@@ -321,6 +368,45 @@ const PlanDetailPage = () => {
         <Section title="General Objective" text={plan.generalObjective} />
         <Section title="Specific Objectives" text={plan.specificObjectives} />
         <Section title="Real-Time Example" text={plan.realTimeExample} />
+
+        {(plan.classActivitySchedule?.length > 0) && (
+          <div style={{ marginBottom: 20 }}>
+            <div style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: 8 }}>Class Activity Schedule</div>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                <thead>
+                  <tr style={{ background: 'var(--border)' }}>
+                    <th style={{ padding: '8px 6px', border: '1px solid var(--border)', textAlign: 'left' }}>Time</th>
+                    <th style={{ padding: '8px 6px', border: '1px solid var(--border)', textAlign: 'left' }}>Topic/Sub Topic / Teaching Points</th>
+                    <th style={{ padding: '8px 6px', border: '1px solid var(--border)', textAlign: 'left' }}>Teacher Activity</th>
+                    <th style={{ padding: '8px 6px', border: '1px solid var(--border)', textAlign: 'left' }}>Students Activity</th>
+                    <th style={{ padding: '8px 6px', border: '1px solid var(--border)', textAlign: 'left' }}>Tools</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(plan.classActivitySchedule || []).slice(0, 3).map((row, idx) => {
+                    const phases = ['Prerequisite & Introduction', 'Development of Topic', 'Consolidation (summarization)'];
+                    return (
+                      <tr key={idx}>
+                        <td style={{ border: '1px solid var(--border)', padding: 8, whiteSpace: 'pre-line' }}>{row.time || '—'}</td>
+                        <td style={{ border: '1px solid var(--border)', padding: 8 }}>
+                          <strong>{phases[idx]}</strong>
+                          {(row.topicTeachingPoints || '').trim() && <><br /><span style={{ whiteSpace: 'pre-line' }}>{row.topicTeachingPoints}</span></>}
+                        </td>
+                        <td style={{ border: '1px solid var(--border)', padding: 8, whiteSpace: 'pre-line' }}>{row.teacherActivity || '—'}</td>
+                        <td style={{ border: '1px solid var(--border)', padding: 8, whiteSpace: 'pre-line' }}>{row.studentsActivity || '—'}</td>
+                        <td style={{ border: '1px solid var(--border)', padding: 8, whiteSpace: 'pre-line' }}>{row.tools || '—'}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {(plan.homeworkAssignments ?? '').trim() && <Section title="Homework and assignments" text={plan.homeworkAssignments} />}
+        {(plan.sessionClassOutcome ?? '').trim() && <Section title="Session / Class Outcome" text={plan.sessionClassOutcome} />}
 
         {plan.mappingPOs?.length > 0 && (
           <div style={{ marginBottom: 20 }}>

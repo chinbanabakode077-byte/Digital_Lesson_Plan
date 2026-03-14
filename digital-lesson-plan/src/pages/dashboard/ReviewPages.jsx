@@ -85,6 +85,45 @@ export const ReviewPlanPage = () => {
           <Section title="Specific Objectives" text={plan.specificObjectives} />
           <Section title="Real-Time Example" text={plan.realTimeExample} />
 
+          {(plan.classActivitySchedule?.length > 0) && (
+            <div style={{ marginBottom: 20 }}>
+              <div style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: 8 }}>Class Activity Schedule</div>
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                  <thead>
+                    <tr style={{ background: 'var(--border)' }}>
+                      <th style={{ padding: '8px 6px', border: '1px solid var(--border)', textAlign: 'left' }}>Time</th>
+                      <th style={{ padding: '8px 6px', border: '1px solid var(--border)', textAlign: 'left' }}>Topic/Sub Topic / Teaching Points</th>
+                      <th style={{ padding: '8px 6px', border: '1px solid var(--border)', textAlign: 'left' }}>Teacher Activity</th>
+                      <th style={{ padding: '8px 6px', border: '1px solid var(--border)', textAlign: 'left' }}>Students Activity</th>
+                      <th style={{ padding: '8px 6px', border: '1px solid var(--border)', textAlign: 'left' }}>Tools</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(plan.classActivitySchedule || []).slice(0, 3).map((row, idx) => {
+                      const phases = ['Prerequisite & Introduction', 'Development of Topic', 'Consolidation (summarization)'];
+                      return (
+                        <tr key={idx}>
+                          <td style={{ border: '1px solid var(--border)', padding: 8, whiteSpace: 'pre-line' }}>{row.time || '—'}</td>
+                          <td style={{ border: '1px solid var(--border)', padding: 8 }}>
+                            <strong>{phases[idx]}</strong>
+                            {(row.topicTeachingPoints || '').trim() && <><br /><span style={{ whiteSpace: 'pre-line' }}>{row.topicTeachingPoints}</span></>}
+                          </td>
+                          <td style={{ border: '1px solid var(--border)', padding: 8, whiteSpace: 'pre-line' }}>{row.teacherActivity || '—'}</td>
+                          <td style={{ border: '1px solid var(--border)', padding: 8, whiteSpace: 'pre-line' }}>{row.studentsActivity || '—'}</td>
+                          <td style={{ border: '1px solid var(--border)', padding: 8, whiteSpace: 'pre-line' }}>{row.tools || '—'}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {(plan.homeworkAssignments ?? '').trim() && <Section title="Homework and assignments" text={plan.homeworkAssignments} />}
+          {(plan.sessionClassOutcome ?? '').trim() && <Section title="Session / Class Outcome" text={plan.sessionClassOutcome} />}
+
           {plan.mappingPOs?.length > 0 && (
             <div style={{ marginBottom: 20 }}>
               <div style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: 8 }}>Mapping POs</div>

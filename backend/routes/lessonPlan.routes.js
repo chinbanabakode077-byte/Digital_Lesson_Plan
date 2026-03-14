@@ -63,6 +63,13 @@ router.get(
 ); // Search lesson plans
 
 router.get(
+  "/program-outcomes",
+  verifyToken,
+  allowRoles("Teacher", "HOD", "Principal"),
+  lessonPlanController.getProgramOutcomes
+); // Get PO list for dropdown (full labels)
+
+router.get(
   "/:id/print",
   verifyToken,
   allowRoles("Teacher", "HOD", "Principal"),

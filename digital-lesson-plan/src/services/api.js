@@ -76,6 +76,7 @@ export const lessonPlanAPI = {
   getAll: () => request('/lesson-plans/search'),
 
   getById: (id) => request(`/lesson-plans/${id}`),
+  getProgramOutcomes: () => request('/lesson-plans/program-outcomes'),
   search: (params) =>
     request(`/lesson-plans/search?${new URLSearchParams(params)}`),
   submit: (id) =>

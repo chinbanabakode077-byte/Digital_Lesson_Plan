@@ -57,6 +57,37 @@ const lessonPlanSchema = new mongoose.Schema(
       required: [true, "Real-time example is required"],
     },
 
+    // Class Activity Schedule — 3 rows: Prerequisite & Introduction, Development of Topic, Consolidation
+    classActivitySchedule: {
+      type: [
+        {
+          time: { type: String, default: "" },
+          topicTeachingPoints: { type: String, default: "" },
+          teacherActivity: { type: String, default: "" },
+          studentsActivity: { type: String, default: "" },
+          tools: { type: String, default: "" },
+        },
+      ],
+      default: () =>
+        Array(3).fill({
+          time: "",
+          topicTeachingPoints: "",
+          teacherActivity: "",
+          studentsActivity: "",
+          tools: "",
+        }),
+    },
+
+    homeworkAssignments: {
+      type: String,
+      default: "",
+    },
+
+    sessionClassOutcome: {
+      type: String,
+      default: "",
+    },
+
     // Workflow status
     status: {
       type: String,

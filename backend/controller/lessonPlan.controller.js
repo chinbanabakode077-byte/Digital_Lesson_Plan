@@ -3,6 +3,7 @@
 // ============================================================
 
 const lessonPlanService = require("../service/lessonPlan.service");
+const { PROGRAM_OUTCOMES } = require("../constants/programOutcomes");
 
 // ---- Create lesson plan ----
 const createLessonPlan = async (req, res) => {
@@ -139,6 +140,14 @@ const rejectLessonPlan = async (req, res) => {
   }
 };
 
+// ---- Get program outcomes (for dropdown / labels) ----
+const getProgramOutcomes = async (req, res) => {
+  res.status(200).json({
+    success: true,
+    data: PROGRAM_OUTCOMES,
+  });
+};
+
 // ---- Get lesson plan for printing ----
 const printLessonPlan = async (req, res) => {
   try {
@@ -164,5 +173,6 @@ module.exports = {
   searchLessonPlans,
   approveLessonPlan,
   rejectLessonPlan,
+  getProgramOutcomes,
   printLessonPlan,
 };
